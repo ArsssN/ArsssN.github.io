@@ -51,10 +51,18 @@ nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 5px; 
 
 .work { background: var(--sky); }
 .work article { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(24px, 4vw, 60px); align-items: center; margin-top: clamp(32px, 5vw, 64px); }
-.work article:nth-of-type(even) .pic { order: 2; }
+.work article:nth-of-type(even) .album { order: 2; }
 .work article:nth-of-type(even) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .work article p { margin-top: 12px; }
-.pic { display: block; border-radius: 14px; overflow: hidden; box-shadow: 0 16px 36px #0a3a7030; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 14px; background: #fff; box-shadow: 0 16px 36px #0a3a7030; }
+.track::-webkit-scrollbar { display: none; }
+figure { flex: 0 0 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+figcaption { padding: 8px 14px; font-size: 15px; text-align: center; background: var(--bg); color: var(--soft); }
+.dots { display: flex; justify-content: center; margin-top: 6px; }
+.dots button { width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.dots button::before { content: ""; display: block; width: 12px; height: 12px; margin: auto; border-radius: 6px; background: var(--link); opacity: .35; transition: width .2s, opacity .2s; }
+.dots button:hover::before { opacity: .7; }
+.dots button[aria-current]::before { width: 28px; opacity: 1; }
 .go { display: inline-block; margin-top: 10px; padding-block: 10px; font-weight: 700; text-underline-offset: 5px; }
 summary { cursor: pointer; padding-block: 10px; font-weight: 600; }
 details ol { padding-left: 1.3em; color: var(--soft); }
@@ -77,7 +85,7 @@ footer > span:first-child { padding-block: 10px; }
 
 @media (max-width: 860px) {
   .hero, .contact, .work article, .work article:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); }
-  .work article:nth-of-type(even) .pic { order: 0; }
+  .work article:nth-of-type(even) .album { order: 0; }
   .shots { margin-right: 0; }
 }
 @media (max-width: 620px) {
@@ -86,4 +94,4 @@ footer > span:first-child { padding-block: 10px; }
   .say .btn { flex: 1 1 100%; justify-content: center; }
   .shots .phone { width: 28%; border-width: 4px; border-radius: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dots button::before { transition: none; } }
